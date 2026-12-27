@@ -35,14 +35,15 @@ function loadLedger(){
   return Shop.fresh()
 }
 let s=loadLedger(),slide=0,cat=0,q='',sort=0,filter=-1,panel='',use=false,mode=false,note=0,address=0,toastId
-const site=$('#site'),sheet=$('#sheet')
+const site=$('#site'),sheet=$('#sheet'),notice=$('#notice')
 const route=()=>Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'shop'
 const qty=()=>Object.values(s.cart).reduce((a,b)=>a+b,0)
 const star=i=>ib('save:'+i.id,'saved',s.saved.includes(i.id)?t('Remove favorite','取消收藏'):t('Favorite','收藏'),s.saved.includes(i.id)?'liked':'')
 function tell(msg){
-  $('#notice').textContent=msg
+  if(sheet.open)sheet.append(notice)
+  notice.textContent=msg
   clearTimeout(toastId)
-  toastId=setTimeout(()=>$('#notice').textContent='',2600)
+  toastId=setTimeout(()=>notice.textContent='',2600)
 }
 function header(){
   const bag=btn('bag',icon('bag')+bagLabel+`<b>${qty()}</b>`,'bag')
@@ -176,9 +177,10 @@ function render(){
   if(panel){
     const y=sheet.open?sheet.scrollTop:0
     sheet.innerHTML=modal()
+    sheet.append(notice)
     if(!sheet.open)sheet.showModal()
     sheet.scrollTop=y
-  }else sheet.close()
+  }else{document.body.append(notice);sheet.close()}
 }
 function jump(page,target){
   panel=''
@@ -260,4 +262,3 @@ sheet.addEventListener('cancel',()=>{panel=''})
 window.addEventListener('hashchange',()=>{panel='';filter=-1;render();window.scrollTo(0,0)})
 window.addEventListener('storage',e=>{if(e.key===key){s=loadLedger();panel='';render()}})
 render()
-
