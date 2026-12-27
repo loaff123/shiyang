@@ -1,0 +1,107 @@
+<view class="main">
+  <view class="bar">拾养 · 演示商店　｜　全部为虚构商品与模拟交易</view>
+  <block wx:if="{{page===0}}">
+    <view class="hero" data-act="detail" data-id="0" bindtap="tap">
+      <image src="/art/hero0.png" mode="widthFix"/>
+      <view class="small">SHIYANG　/　拾养</view><view class="title">每一粒，
+看得明白。</view>
+      <view class="pill">查看深海鱼油 →</view>
+    </view>
+    <input placeholder="搜索商品或成分" value="{{keyword}}" data-field="keyword" bindinput="pick"/>
+    <scroll-view scroll-x class="scroll"><text wx:for="{{groups}}" wx:key="*this" class="{{category===index?'pill':'tag'}}" bindtap="tap" data-act="category" data-id="{{index}}">{{item}}</text></scroll-view>
+    <view class="grid">
+      <view wx:for="{{visible}}" wx:key="id" class="tile">
+        <view bindtap="tap" data-act="detail" data-id="{{item.id}}">
+          <image src="/art/{{item.art}}.png" style="background:{{item.color}}" mode="widthFix"/>
+          <view class="bold">{{item.zh}}</view>
+          <view class="muted">{{item.detail}}</view>
+        </view>
+        <view class="row"><text>¥{{item.price}}</text><text class="pill" data-act="add" data-id="{{item.id}}" bindtap="tap">{{item.stock?'＋':'售罄'}}</text></view>
+      </view>
+    </view>
+    <view wx:if="{{!visible.length}}" class="card">暂无相关商品</view>
+  </block>
+  <block wx:if="{{page===5}}">
+    <image class="detail" style="background:{{detail.color}}" mode="aspectFit" src="/art/{{detail.art}}.png"/>
+    <view class="heading">{{detail.zh}}　¥{{detail.price}}</view>
+    <view class="card">
+      <view>成分示例　{{detail.detail}}</view>
+      <view wx:if="{{detail.count}}">规格　{{detail.count}} 粒 / 瓶</view>
+      <view>库存　{{detail.stock}}　·　模拟批号 SY-TEST-0{{detail.id}}</view>
+      <view class="muted">配方仅为演示，不提供真实检测结论或健康建议。</view>
+    </view>
+    <view class="row"><text class="tag" data-act="page" data-id="0" bindtap="tap">返回商城</text><text class="pill" data-act="add" data-id="{{detail.id}}" bindtap="tap">加入购物袋</text></view>
+  </block>
+  <block wx:if="{{page===1}}">
+    <view class="heading">购物袋 · {{bag}}</view>
+    <view class="card" wx:if="{{!bag}}">还没有商品，去商城逛逛吧。</view>
+    <block wx:else>
+      <view class="card" wx:for="{{bill.lines}}" wx:key="id">
+        <view class="row"><image class="thumb" src="/art/{{item.art}}.png"/><view class="grow">{{item.zh}}　¥{{item.price}}</view>
+        <text data-act="less" data-id="{{item.id}}" bindtap="tap" class="tag">−</text>{{item.qty}}<text class="tag" data-act="add" data-id="{{item.id}}" bindtap="tap">＋</text></view>
+      </view>
+      <view class="card">
+        <picker range="{{addresses}}" value="{{address}}" data-field="address" bindchange="pick">模拟地址　{{addresses[address]}} ▾</picker>
+        <picker range="{{notes}}" value="{{note}}" data-field="note" bindchange="pick">订单备注　{{notes[note]}} ▾</picker>
+        <view>小计 ¥{{bill.subtotal}}　首单立减 ¥{{bill.first}}　包邮</view>
+        <view bindtap="tap" data-act="use">{{use?'☑':'☐'}} 积分抵扣 ¥{{bill.credit}}（可用 {{s.points}} 分）</view>
+      </view>
+      <button disabled="{{!bill.valid}}" class="pill" bindtap="tap" data-act="place">{{bill.valid?'提交模拟订单 ¥'+bill.total:'库存不足或商品下架'}}</button>
+    </block>
+  </block>
+  <block wx:if="{{page===3}}">
+    <view class="heading">我的积分　{{s.points}}</view>
+    <view class="card">首登赠送 300 积分。每实付 1 元，收货积 1 分。备注「拾养加倍」享双倍积分。100 分抵 1 元，退款会撤销积分奖励。</view>
+    <view class="card"><view>随身收纳盒 · 已兑换 {{s.gifts}} 件</view><text class="pill" bindtap="tap" data-act="gift">200 积分兑换模拟礼品</text></view>
+  </block>
+  <block wx:if="{{page===4}}">
+    <view class="heading">商家后台</view>
+    <view class="muted">数据只在本机保存，含 20 笔示例订单。</view>
+    <view class="scroll"><text wx:for="{{['销售概览','商品管理','订单处理']}}" wx:key="*this" class="{{panel===index?'pill':'tag'}}" data-act="panel" data-id="{{index}}" bindtap="tap">{{item}}</text></view>
+    <block wx:if="{{panel===0}}">
+      <view class="card">净销售额 ¥{{stats.sales}}　·　已支付 {{stats.paid}} 单<view>待发货 {{stats.ship}}　退款 {{stats.refund}}　低库存 {{stats.low}}</view></view>
+      <view class="card">近 7 天净销售额
+        <view wx:for="{{stats.trend}}" wx:key="label" class="row">{{item.label}}<view class="grow"><view class="fill" style="width:{{item.pct}}%"></view></view>¥{{item.value}}</view>
+      </view>
+      <text data-act="reset" class="tag" bindtap="tap">重置演示</text>
+    </block>
+    <block wx:if="{{panel===1}}">
+      <text class="pill" data-act="edit" data-id="-1" bindtap="tap">＋ 新增商品</text>
+      <view class="card" wx:for="{{s.products}}" wx:key="id">
+        <view>{{item.zh}} · ¥{{item.price}} · 库存 {{item.stock}}</view>
+        <text class="tag" data-act="edit" data-id="{{item.id}}" bindtap="tap">编辑</text>
+        <text class="tag" data-act="toggle" data-id="{{item.id}}" bindtap="tap">{{item.live?'下架':'上架'}}</text>
+      </view>
+    </block>
+  </block>
+  <form wx:if="{{page===6}}" bindsubmit="save">
+    <view class="heading">编辑商品</view>商品名称<input name="name" maxlength="40" value="{{editor.zh}}"/>
+    售价（整数元）<input name="price" type="number" value="{{editor.price}}"/>
+    可售库存<input name="stock" type="number" value="{{editor.stock}}"/>
+    <button class="pill" form-type="submit">保存</button>
+  </form>
+  <block wx:if="{{page===2 || (page===4 && panel===2)}}">
+    <picker class="heading" range="{{filters}}" value="{{filter}}" data-field="filter" bindchange="pick">{{filters[filter]}} ▾</picker>
+    <view class="card" wx:if="{{!orders.length}}">还没有相关订单。</view>
+    <view wx:for="{{orders}}" wx:key="id" class="card">
+      <view class="row bold">{{item.sample?'示例 ':''}}#SY{{item.id}}<text>{{states[item.status]}}</text></view>
+      <view wx:for="{{item.lines}}" wx:for-item="line" wx:key="id">{{line.zh}} × {{line.qty}}</view>
+      <view wx:if="{{!item.sample}}" class="muted">{{addresses[item.address]}} · {{notes[item.note]}}</view>
+      <view>合计 ¥{{item.total}}</view>
+      <view wx:if="{{item.status===4}}">原因 · {{reasons[item.reason]}}</view>
+      <view wx:if="{{item.status===2}}">模拟物流 SY-EXP-{{item.id}} · 已揽件，运输中</view>
+      <block wx:if="{{page===2}}">
+        <text wx:if="{{item.status===0}}" class="tag" data-act="cancel" data-id="{{item.id}}" bindtap="tap">取消订单</text>
+        <text wx:if="{{item.status===0}}" class="pill" data-act="pay" data-id="{{item.id}}" bindtap="tap">模拟付款</text>
+        <text wx:if="{{item.status>0 && item.status<4}}" class="tag" data-act="refund" data-id="{{item.id}}" bindtap="tap">申请退款</text>
+        <text wx:if="{{item.status===2}}" class="pill" data-act="receive" data-id="{{item.id}}" bindtap="tap">确认收货</text>
+      </block>
+      <block wx:elif="{{!item.sample}}">
+        <text wx:if="{{item.status===1}}" class="pill" data-act="ship" data-id="{{item.id}}" bindtap="tap">模拟发货</text>
+        <text wx:if="{{item.status===4}}" class="tag" data-act="deny" data-id="{{item.id}}" bindtap="tap">拒绝</text>
+        <text wx:if="{{item.status===4}}" class="pill" data-act="approve" data-id="{{item.id}}" bindtap="tap">同意退款</text>
+      </block>
+    </view>
+  </block>
+</view>
+<view class="nav"><text wx:for="{{tabs}}" wx:key="*this" class="{{page===index?'on':''}}" data-act="page" data-id="{{index}}" bindtap="tap">{{item}}{{index===1 && bag?'('+bag+')':''}}</text></view>
