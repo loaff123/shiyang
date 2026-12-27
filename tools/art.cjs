@@ -9,7 +9,15 @@ const items = [
  ['Zn','ZINC','#376381','#c3e9f5','60 TABLETS'],
  ['B','B COMPLEX','#e45388','#ffd9e4','90 TABLETS'],
  ['Fe','IRON','#a33537','#ffdbcf','60 TABLETS'],
- ['+','ESSENTIALS','#1c2671','#d3dbef','SAMPLE']
+ ['+','ESSENTIALS','#1c2671','#d3dbef','SAMPLE'],
+ ['Q10','COENZYME','#bc2a32','#ffe3d9','60 SOFTGELS'],
+ ['Lu','LUTEIN','#f4851c','#ffe5b4','60 SOFTGELS'],
+ ['Cr','CREATINE','#253b63','#dcedff','30 PORTIONS'],
+ ['Bio','PROBIOTIC','#038b9a','#ceeff1','30 CAPSULES'],
+ ['E','VITAMIN E','#80651a','#f9edc7','60 SOFTGELS'],
+ ['K2','VITAMIN K2','#4d8165','#deefde','90 SOFTGELS'],
+ ['Co','COLLAGEN','#c45981','#ffe4ee','20 PORTIONS'],
+ ['Q','CURCUMIN','#bb5e17','#ffe7c9','60 CAPSULES']
 ]
 const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 const grad=(name,stops,attrs='')=>`<linearGradient id="${name}" ${attrs}>${stops.map(([p,c,o=1])=>`<stop offset="${p}%" stop-color="#${c}" stop-opacity="${o}"/>`).join('')}</linearGradient>`
@@ -40,7 +48,7 @@ function bottle(i){
  <g fill="${ink}">
  <g transform="translate(96 192) scale(.82)">${flower}</g>
  <text x="181" y="202" font-size="32" letter-spacing="-1.6">Shiyang</text>
- <text x="160" y="350" font-size="${symbol.length===1?172:136}" letter-spacing="-8">${symbol}</text>
+ <text x="160" y="350" font-size="${symbol.length===1?172:symbol.length===3?110:136}" letter-spacing="-8">${symbol}</text>
  <text x="160" y="390" font-size="20" letter-spacing="2">${name}</text>
  <path d="M20 416Q160 429 300 416" stroke="${ink}" opacity=".75" fill="none"/>
  <text x="160" y="453" font-size="12" letter-spacing="2">${size}   /   Nº 0${i+1}</text>
@@ -59,6 +67,10 @@ const pack=(i,x,y,r,s)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale($
 const pill=(x,y,r,s)=>`<use xlink:href="#pill" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`
 ;(async()=>{
  for(let i=0;i<items.length;i++)await draw(i,540,540,shadow(285,491,.96)+pack(i,268,265,0,.86))
+ for(let i=0;i<items.length;i++){
+   const background='<rect width="650" height="500" fill="'+items[i][3]+'"/><path fill="white" opacity=".47" d="M0 310L650 100V500H0Z"/>'
+   await draw('scene'+i,650,500,background+shadow(320,441,1.2)+pack(i,305,239,-15,.76)+pill(507,361,23,.86)+pill(474,410,-29,.75))
+ }
  for(const [n,i,j] of [[0,0,1],[1,2,3],[2,6,4]]){
  await draw('hero'+n,1000,660,shadow(530,597,1.7)+shadow(731,572,.95)+pack(j,681,323,16,.88)+pack(i,399,321,-13,1.02)+pill(135,433,-40,1.04)+pill(210,124,35,.65)+pill(877,195,-29,.92)+pill(666,569,-22,1.1)+pill(772,581,11,.89)+pill(116,310,65,.45))
  }

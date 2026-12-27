@@ -1,0 +1,115 @@
+header nav{gap:clamp(14px,2.1vw,34px)}
+.promos,.perks,.reports,.tickets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.promos button,.newslink,.reports button,.deal,.campaign,.entry{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border-radius:16px;padding:18px 20px;background:#edf3ff}
+.promos button:nth-child(2){background:#fff1ce}
+.promos button:nth-child(3){background:#efeaff}
+.promos button:nth-child(4){background:#dcf6ed}
+.promos b,.reports b{display:block;font-size:18px}
+.promos small,.reports small,.caption,.price small,.price del,.block small{color:var(--muted);font-weight:400;font-size:13px}
+.newslink{width:100%;justify-content:flex-start;background:var(--paper);padding:13px 18px}
+.newslink svg{margin-left:auto}
+.newslink strong{letter-spacing:1px;font-size:12px}
+.topic{gap:26px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.topic button,.directory aside button{white-space:nowrap;padding:10px 0;border-bottom:3px solid transparent;font-size:16px}
+button.selected{color:var(--blue);border-color:var(--blue)}
+.categories{margin-top:10px}
+.bulletin{margin-top:56px}
+.reports{grid-template-columns:1fr 1fr}
+.reports button{padding:0;background:white;justify-content:flex-start}
+.reports button:hover{color:var(--blue)}
+.reports img{width:25%;border-radius:12px}
+.reports small{font-size:11px}
+.reports b{font-size:16px}
+.tickets{grid-template-columns:repeat(5,1fr);gap:6px}
+.tickets div{background:#fff0e6;text-align:center;font-size:12px;padding:8px 1px;border-radius:9px;color:#933500}
+.tickets b{display:block;font-size:20px}
+.spent{opacity:.55;text-decoration:line-through}
+dialog .perks{grid-template-columns:1fr 1fr;gap:6px}
+.perks button{color:var(--blue);padding:12px 8px;white-space:normal}
+.directory{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px}
+.directory aside{display:flex;flex-direction:column;background:var(--paper);border-radius:16px;height:max-content;position:sticky;top:10px;overflow-y:auto;max-height:78vh}
+.directory aside button{font-size:14px;padding:14px 5px;border:0;border-left:3px solid transparent}
+.directory .selected{background:white;border-color:var(--blue)}
+.directory h3{margin-top:16px}
+.directory .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.productSheet{padding:0;background:#f3f5f8;width:min(100%,550px);scroll-padding-top:65px}
+.productSheet .cap,.dock{padding:10px 17px}
+.productSheet .cap button:not(.ib){flex:1}
+.productSheet .cap button:hover{color:var(--blue)}
+.album{position:relative;height:clamp(280px,43vh,430px);display:grid;place-items:center}
+.album>img{height:100%;width:100%;object-fit:contain;min-height:0;position:absolute}
+.album .ib,.album small{position:absolute;right:12px;background:#ffffffdb}
+.album small{bottom:10px;padding:3px 10px;border-radius:22px}
+.album .ib:first-of-type{top:12px}
+.album .back{left:12px;right:auto}
+.album .back,.album .next{top:47%}
+.poster{width:69%;text-align:center}
+.poster>b{font-size:23px}
+.poster img{max-height:22vh;margin:auto;transform:rotate(-10deg)}
+.poster .line{padding:5px 0;border-color:#1523491f}
+.sale{background:linear-gradient(104deg,#1746dc,#3680ef);color:white;padding:12px 19px;font-size:13px}
+.sale b{font-size:30px}
+.sale strong{color:white;letter-spacing:2px;font-variant-numeric:tabular-nums;font-size:17px}
+.block{margin-bottom:9px;background:white;padding:20px}
+.block h2,.block h3{margin-top:10px}
+.block h3{font-size:18px}
+.block>img,.story img{width:100%;border-radius:16px}
+.deal,.campaign{display:block;padding:12px;margin:10px 0;color:var(--blue);font-weight:bold}
+.deal{display:flex;font-size:14px}
+.deal .btn,.campaign .btn{font-size:13px;padding:8px 14px}
+.entry{width:100%;padding:12px 0;border-radius:0;background:none;border-bottom:1px solid var(--line);font-size:14px}
+.entry:hover{color:var(--blue)}
+.person{display:flex;align-items:center;gap:8px;margin-top:15px;font-size:14px}
+.person b{display:grid;place-items:center;background:#dbe6ff;border-radius:50%;width:32px;height:32px;color:var(--blue)}
+.person:nth-child(odd) b{background:#ffead8;color:#955214}
+.person span{margin-left:auto;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips .btn{font-size:13px;padding:6px 12px}
+.review span{color:#c0760e}
+.review p{overflow-wrap:anywhere;margin-bottom:0}
+.gallery{display:flex;gap:6px;margin-top:15px}
+.gallery button{width:33%;overflow:hidden;border-radius:10px;background:#f1f4f8}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover}
+.gallery button:last-child img{transform:scale(1.65) rotate(12deg)}
+.big img{border-radius:15px}
+.dock{display:flex;align-items:center;gap:7px;position:sticky;bottom:0;background:white;border-top:1px solid var(--line);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.dock .btn{flex:1;line-height:1.25;padding:9px 8px;font-size:14px}
+progress{height:14px;width:100%;accent-color:var(--blue);margin:10px 0}
+textarea{width:100%;min-height:125px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit}
+.actions button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:920px){
+header nav{gap:11px;font-size:13px}
+.promos button{padding:12px;gap:3px}
+.promos b{font-size:15px}
+.promos svg{display:none}
+}
+@media(max-width:760px){
+.promos,.perks{grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.promos svg{display:block;width:15px;flex-shrink:0}
+.newslink{padding:11px;gap:6px;font-size:12px}
+.newslink strong{font-size:10px}
+.promos small,.price small,.price del,.caption{font-size:11px}
+.reports{grid-template-columns:100%}
+.reports b{font-size:14px}
+.perks button{font-size:13px}
+.topic{gap:19px}
+.topic button{font-size:14px}
+.directory{grid-template-columns:78px minmax(0,1fr);gap:10px}
+.directory aside button{white-space:normal;font-size:12px}
+.directory .grid{grid-template-columns:1fr 1fr;gap:18px 8px}
+.directory .product{font-size:13px}
+.directory .photo small,.directory .price del{display:none}
+.directory .price{font-size:15px;gap:2px}
+.directory .ib{width:25px;height:25px}
+.directory .view img{padding-top:18%}
+.directory h3{font-size:16px}
+.productSheet{height:100dvh;max-height:100dvh;border-radius:0}
+.dock{padding-inline:8px;gap:4px}
+.dock .ib{width:32px}
+.dock .btn{font-size:13px;padding-inline:6px}
+.album{height:clamp(280px,95vw,410px)}
+.block{padding:15px}
+.block small{font-size:11px}
+.productSheet .cap{padding:6px 12px}
+}
+.poster.editorial small{position:static;display:inline-block;margin-bottom:14px;color:var(--blue);font-size:11px;letter-spacing:1px}.editorial b{display:block}.editorial p{font-size:clamp(13px,3vw,16px);line-height:1.7;color:var(--ink)}.newslink strong{white-space:nowrap}.newslink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.newslink svg{flex-shrink:0}.album{touch-action:pan-y}

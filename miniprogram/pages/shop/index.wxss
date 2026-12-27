@@ -24,3 +24,14 @@ input,.card{padding:26rpx;border-radius:24rpx;background:white;margin:20rpx 0;ov
 .fill{height:18rpx;border-radius:20rpx}
 picker,.row{padding:10rpx 0}
 button.pill{display:block;width:100%;padding:20rpx;font-size:30rpx}
+.menu{position:sticky;top:0;background:white;z-index:2;padding:22rpx}
+.album{width:100%;height:620rpx}
+.sale{background:#1445d9;color:white;padding:22rpx 26rpx;border-radius:0 0 22rpx 22rpx}
+.show{width:48%;height:300rpx;margin-right:2%;border-radius:20rpx;background:#e9effc}
+.news{width:180rpx;height:132rpx;border-radius:14rpx}
+.shortcuts{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:18rpx}
+.shortcuts text{width:48%;padding:16rpx 0;text-align:center;margin:6rpx 0;color:#1445d9;font-weight:bold}
+.shortcuts text:nth-child(2){background:#fff0ca;color:#793c09}
+.shortcuts text:nth-child(3){background:#eae5ff;color:#552c90}
+.shortcuts text:nth-child(4){background:#dcf6ed;color:#146644}
+.nav{z-index:5}
